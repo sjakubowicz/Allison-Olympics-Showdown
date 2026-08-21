@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// These rules keep things simple for a one-day party app: anyone with the
+// link can read and write party data, with no login required. That's fine
+// for a private link shared with guests, but it means anyone who has (or
+// guesses) the link can edit scores.
+//
+// Access is scoped narrowly to the "olympics-parties" collection only —
+// nothing else in your Firestore project is exposed.
+//
+// After the party, consider deleting the Firestore data (or the whole
+// Firebase project) since these rules stay open indefinitely otherwise.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /olympics-parties/{partyId} {
+      allow read, write: if true;
+    }
+  }
+}
